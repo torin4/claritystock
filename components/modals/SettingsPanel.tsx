@@ -8,6 +8,7 @@ import { devError } from '@/lib/utils/devLog'
 import { useBrowsePrefsStore } from '@/stores/browsePrefs.store'
 import { useUIStore } from '@/stores/ui.store'
 import UserAvatar from '@/components/layout/UserAvatar'
+import ThemeToggle from '@/components/layout/ThemeToggle'
 import { useRouter } from 'next/navigation'
 
 const DELETE_ACCOUNT_PHRASE = 'delete my account'
@@ -127,6 +128,12 @@ export default function SettingsPanel({
                 <div style={{ fontSize: '11px', color: 'var(--text-3)', fontFamily: 'var(--font-mono)' }}>{userRole}</div>
               </div>
             </div>
+          </div>
+
+          {/* Appearance */}
+          <div className="sp-sec">
+            <div className="sp-sec-title" style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', color: 'var(--text-3)', letterSpacing: '0.1em', marginBottom: '12px' }}>Appearance</div>
+            <ThemeToggle />
           </div>
 
           {/* Library */}

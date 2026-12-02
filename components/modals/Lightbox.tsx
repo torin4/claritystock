@@ -12,8 +12,8 @@ import type { Photo, Download } from '@/lib/types/database.types'
 
 const CAT_COLORS: Record<string, string> = {
   neighborhood: 'var(--accent-light)',
-  city: '#c49060',
-  condo: '#6a9ec4',
+  city: 'var(--cm-t)',
+  condo: 'var(--am-t)',
 }
 
 interface Props {

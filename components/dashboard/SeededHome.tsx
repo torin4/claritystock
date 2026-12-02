@@ -64,7 +64,7 @@ export default function SeededHome({ userId, myPhotos, missingLocation, uncollec
       </div>
 
       {/* Encouraging headline */}
-      <div style={{ margin: '16px 0 4px', padding: '18px 20px', border: `1px solid ${C.border}`, borderRadius: 12, background: 'linear-gradient(120deg, rgba(16,34,26,0.6) 0%, transparent 60%)' }}>
+      <div style={{ margin: '16px 0 4px', padding: '18px 20px', border: `1px solid ${C.border}`, borderRadius: 12, background: 'linear-gradient(120deg, var(--accent-dim) 0%, transparent 60%)' }}>
         <div style={{ fontSize: 'clamp(19px, 2.4vw, 24px)', fontWeight: 700, letterSpacing: '-.01em' } as React.CSSProperties}>
           Your <span style={{ color: C.accent, fontVariantNumeric: 'tabular-nums' }}>{myPhotos}</span> {myPhotos === 1 ? 'photo is' : 'photos are'} live in the library.
         </div>

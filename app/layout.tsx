@@ -13,6 +13,7 @@ import { getRecentSidebarPhotos } from '@/lib/queries/sidebarRecents.queries'
 import { createClient } from '@/lib/supabase/server'
 import { getServerProfile, getServerUser } from '@/lib/supabase/request-context'
 import { devError } from '@/lib/utils/devLog'
+import { THEME_BOOT_SCRIPT } from '@/lib/theme/theme'
 
 const SIDEBAR_RECENTS_POOL = 12
 const SIDEBAR_RECENTS_LIMIT = 8
@@ -50,8 +51,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const profile = await getServerProfile()
 
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <script
           dangerouslySetInnerHTML={{
             __html: `if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js')`,

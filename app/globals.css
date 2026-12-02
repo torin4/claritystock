@@ -10,14 +10,15 @@
   --border: #1e1e1b;
   --border-hi: #2a2a26;
   --text: #f0ede6;
-  --text-2: #7a7870;
-  --text-3: #5c5b56;
+  --text-1: var(--text); /* alias: dashboard components read --text-1 */
+  --text-2: #a3a097;
+  --text-3: #86847b;
   /* Brand greens — “punchy” palette */
   --accent-light: #6ee8a2; /* icon light — chips, highlights */
   --accent: #2db870; /* icon mid — Stock wordmark, primary actions */
   --accent-dark: #1a7a47; /* icon dark — anchors, strong emphasis */
   --accent-dim: #0c1c14; /* dark wash behind accent UI */
-  --label-library: #5a6b5a; /* subdued section label (Library) */
+  --label-library: #7f927f; /* subdued section label (Library) */
   --red: #b54040;
   --green: #2db870;
   --amber: #b07840;
@@ -36,6 +37,36 @@
   --modal-desktop-width: 720px;
   --upload-modal-desktop-width: 680px;
   --modal-compact-width: 480px;
+  color-scheme: dark;
+}
+
+/* Light theme. Set by the inline script in app/layout.tsx from the saved
+   preference (lib/theme/theme.ts). Overlays that sit on photos (tile captions,
+   the lightbox stage) keep their own dark/white colors in both themes. */
+:root[data-theme="light"] {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface-2: #eeede8;
+  --border: #e1dfd8;
+  --border-hi: #cbc9c0;
+  --text: #1b1b18;
+  --text-2: #56544d;
+  --text-3: #6e6c65;
+  --accent-light: #17824a;
+  --accent: #1a8f52;
+  --accent-dark: #126b3c;
+  --accent-dim: #e2f3e9;
+  --label-library: #5b6e5e;
+  --red: #b03a3a;
+  --green: #1a8f52;
+  --amber: #9a6324;
+  --nb: #dff2e6;
+  --nb-t: #126b3c;
+  --cm: #f4e8d6;
+  --cm-t: #87561f;
+  --am: #e0ebf5;
+  --am-t: #2c638c;
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
