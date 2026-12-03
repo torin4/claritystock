@@ -8,6 +8,7 @@ import { useSignedPhotoUrl } from '@/lib/hooks/useSignedPhotoUrl'
 import NotificationPopover from '@/components/modals/NotificationPopover'
 import SettingsPanel from '@/components/modals/SettingsPanel'
 import BrandTitle from '@/components/layout/BrandTitle'
+import ThemeToggle from '@/components/layout/ThemeToggle'
 import UserAvatar from '@/components/layout/UserAvatar'
 import { isAdminRole } from '@/lib/auth/roles'
 import type { RecentNavItem } from '@/lib/navigation/recentNav'
@@ -225,8 +226,13 @@ export default function Sidebar({
         <div className="sidebar-brand" style={{
           padding: '20px 16px 18px',
           borderBottom: '1px solid var(--border)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 8,
         }}>
           <BrandTitle size="sidebar" stackWordmark />
+          <ThemeToggle variant="cycle" />
         </div>
 
         {/* Nav */}

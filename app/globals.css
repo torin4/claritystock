@@ -348,6 +348,45 @@ body {
   z-index: 300;
 }
 
+/* ── Theme controls (components/layout/ThemeToggle.tsx) ── */
+.theme-cycle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.theme-cycle-btn:hover { background: var(--surface-2); color: var(--text); border-color: var(--border-hi); }
+.theme-cycle-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mobile-bar .theme-cycle-btn { width: 36px; height: 36px; }
+
+.theme-toggle {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.theme-toggle-btn {
+  flex: 1;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+}
+.theme-toggle-btn + .theme-toggle-btn { border-left: 1px solid var(--border); }
+.theme-toggle-btn.on { background: var(--accent-dim); color: var(--accent-light); font-weight: 600; }
+
 /* ── Hamburger button ── */
 .hamburger {
   display: flex;
