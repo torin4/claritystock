@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse, type NextRequest } from 'next/server'
-import archiver from 'archiver'
+import { ZipArchive } from 'archiver'
 import { PassThrough, Readable } from 'node:stream'
 import { ZIP_DOWNLOAD_MAX_PHOTOS } from '@/lib/photos/zipDownload'
 import { devError, devWarn } from '@/lib/utils/devLog'
@@ -132,7 +132,7 @@ export async function POST(request: NextRequest) {
   }
 
   const passthrough = new PassThrough()
-  const archive = archiver('zip', { zlib: { level: 6 } })
+  const archive = new ZipArchive({ zlib: { level: 6 } })
 
   archive.on('error', (err: Error) => {
     passthrough.destroy(err)
