@@ -12,10 +12,19 @@ export interface AttentionItem {
   tone?: AttentionTone
 }
 
+/** Built from theme variables so each tone works on both light and dark surfaces. */
+function tone(base: string) {
+  return {
+    color: `color-mix(in srgb, ${base} 75%, var(--text))`,
+    border: `color-mix(in srgb, ${base} 35%, var(--border))`,
+    bg: `color-mix(in srgb, ${base} 12%, var(--surface-2))`,
+  }
+}
+
 const TONE: Record<AttentionTone, { color: string; border: string; bg: string }> = {
-  warn: { color: '#e0a23c', border: '#4a3a1a', bg: '#20180a' },
-  info: { color: '#7fb6d6', border: '#1d3244', bg: '#0e1a24' },
-  crit: { color: '#e5646b', border: '#4a1f22', bg: '#22110f' },
+  warn: tone('var(--amber)'),
+  info: tone('var(--am-t)'),
+  crit: tone('var(--red)'),
 }
 
 /**

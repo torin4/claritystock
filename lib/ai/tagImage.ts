@@ -43,8 +43,12 @@ Study the **final** image in this message (the photographer's upload), then assi
 
 ## Output JSON only (no markdown, no code fences)
 
-- "title": short descriptive title, 5–8 words (e.g. "Kirkland Marina at golden hour")
-- "tags": array of 5–8 specific lowercase tags for search (e.g. "waterfront", "marina", "golden hour", "Lake Washington", "boat dock")
+- "title": short descriptive title, 5–8 words (e.g. "Waterfront marina at golden hour")
+- "tags": array of 5–8 specific lowercase tags for search (e.g. "waterfront", "marina", "golden hour", "boat dock", "aerial")
+
+## Place names
+
+You are not told where the photo was taken; the photographer records the location separately, and search already uses it. **Do not name a city, town, neighborhood, island or lake** in the title, tags or description unless it is unmistakable from the image itself (a legible sign, or an iconic landmark such as the Space Needle). A marina, shoreline, forest or skyline in the Pacific Northwest is not enough to name a place — describe what is visible instead ("lakefront", "marina", "distant skyline").
 - "category": exactly one of: neighborhood, city, condo
 - "description": one sentence describing the photo for search`
 
