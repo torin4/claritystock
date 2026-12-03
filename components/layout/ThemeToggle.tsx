@@ -1,15 +1,15 @@
 'use client'
 import { useEffect, useSyncExternalStore } from 'react'
 import { applyTheme, readThemePref, saveThemePref, subscribeThemePref, type ThemePref } from '@/lib/theme/theme'
+import { MonitorIcon, MoonIcon, SunIcon } from '@/components/icons/ThemeIcons'
 
-const OPTIONS: { value: ThemePref; label: string }[] = [
-  { value: 'dark', label: 'Dark' },
-  { value: 'light', label: 'Light' },
-  { value: 'system', label: 'System' },
+const OPTIONS: { value: ThemePref; label: string; Icon: typeof SunIcon }[] = [
+  { value: 'light', label: 'Light', Icon: SunIcon },
+  { value: 'dark', label: 'Dark', Icon: MoonIcon },
+  { value: 'system', label: 'System', Icon: MonitorIcon },
 ]
 
-/** Segmented Dark / Light / System control for the settings panel. */
-export default function ThemeToggle() {
+function useThemePref(): ThemePref {
   const pref = useSyncExternalStore<ThemePref>(subscribeThemePref, readThemePref, () => 'dark')
 
   // Follow the OS while "System" is selected.
@@ -21,44 +21,48 @@ export default function ThemeToggle() {
     return () => mq.removeEventListener('change', onChange)
   }, [pref])
 
+  return pref
+}
+
+/**
+ * Theme control. `cycle` (sidebar / mobile bar) is one icon button showing the
+ * current mode; each click moves Light -> Dark -> System. `segmented` (settings
+ * panel) shows all three labelled. Every instance stays in sync.
+ */
+export default function ThemeToggle({ variant = 'segmented' }: { variant?: 'segmented' | 'cycle' }) {
+  const pref = useThemePref()
+
+  if (variant === 'cycle') {
+    const i = OPTIONS.findIndex((o) => o.value === pref)
+    const current = OPTIONS[i]
+    const next = OPTIONS[(i + 1) % OPTIONS.length]
+    return (
+      <button
+        type="button"
+        className="theme-cycle-btn"
+        onClick={() => saveThemePref(next.value)}
+        aria-label={`Theme: ${current.label}. Switch to ${next.label}`}
+        title={`Theme: ${current.label} (click for ${next.label})`}
+      >
+        <current.Icon size={15} />
+      </button>
+    )
+  }
+
   return (
-    <div
-      role="radiogroup"
-      aria-label="Theme"
-      style={{
-        display: 'flex',
-        border: '1px solid var(--border)',
-        borderRadius: 8,
-        overflow: 'hidden',
-        fontFamily: 'var(--font-mono)',
-        fontSize: 11,
-      }}
-    >
-      {OPTIONS.map((o, i) => {
-        const on = pref === o.value
+    <div role="radiogroup" aria-label="Theme" className="theme-toggle">
+      {OPTIONS.map(({ value, label }) => {
+        const on = pref === value
         return (
           <button
-            key={o.value}
+            key={value}
             type="button"
             role="radio"
             aria-checked={on}
-            onClick={() => {
-              saveThemePref(o.value)
-            }}
-            style={{
-              flex: 1,
-              padding: '8px 0',
-              border: 'none',
-              borderLeft: i === 0 ? 'none' : '1px solid var(--border)',
-              background: on ? 'var(--accent-dim)' : 'transparent',
-              color: on ? 'var(--accent-light)' : 'var(--text-2)',
-              fontFamily: 'inherit',
-              fontSize: 'inherit',
-              fontWeight: on ? 600 : 400,
-              cursor: 'pointer',
-            }}
+            className={on ? 'theme-toggle-btn on' : 'theme-toggle-btn'}
+            onClick={() => saveThemePref(value)}
           >
-            {o.label}
+            {label}
           </button>
         )
       })}
